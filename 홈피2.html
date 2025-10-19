@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>더컬러 - 에폭시 · 우레탄 방수 전문</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#1FB6C8;--muted:#6b6b6b;font-family:'Nanum Gothic',sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#fff;color:#111;line-height:1.5}
+    header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:100}
+    .logo-row{display:flex;align-items:center;gap:10px}
+    .logo-row img{height:44px}
+    nav{display:none;flex-direction:column;gap:12px;background:#fff;position:absolute;top:64px;right:14px;border:1px solid #eee;border-radius:8px;padding:12px}
+    nav a{text-decoration:none;color:#111;font-weight:700}
+    .menu-btn{font-size:22px;border:none;background:none;cursor:pointer}
+    .hero{padding:48px 6%;text-align:center;background-color:#f1f1f1;color:#fff}
+    .hero h1{font-size:26px;margin-bottom:14px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+    .hero p{color:#f1f1f1;font-size:15px;margin-bottom:22px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:700;margin:4px}
+    .btn-primary{background:linear-gradient(90deg,#1FB6C8,#FFD400);color:#fff}
+    .btn-secondary{border:1px solid #fff;color:#fff}
+    section{padding:40px 6%}
+    .services-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .service{background:#fafafa;border-radius:10px;padding:18px}
+    .service h3{margin-bottom:6px;font-size:18px}
+    .about{text-align:center}
+    .about img{width:100%;max-width:300px;border-radius:10px;margin-top:16px}
+    form{background:#fff;padding:18px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    input,select,textarea{padding:10px;border:1px solid #ddd;border-radius:6px;font-family:inherit}
+    footer{background:#f7f7f7;padding:24px 6%;text-align:center;font-size:14px;color:#6b6b6b}
+    @media(min-width:768px){nav{display:flex;position:static;flex-direction:row;border:none;padding:0}.menu-btn{display:none}.hero{text-align:left}.services-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* 슬라이더 + 라이트박스 */
+    .slider{position:relative;overflow:hidden;border-radius:10px}
+    .slides{display:flex;transition:transform .4s ease}
+    .slide{min-width:100%}
+    .slide img{width:100%;height:260px;object-fit:cover;display:block}
+    .slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:100%;display:flex;justify-content:space-between;padding:0 6%}
+    .slider button{background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:999px;width:36px;height:36px;font-size:18px}
+
+    /* 고정 통화/카카오 버튼 */
+    .fab-wrap {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+    
+    .fab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .fab-call {
+      background: #10b981; /* 전화 아이콘 배경색 */
+    }
+
+    .fab-kakao {
+      background: #fae100; /* 카카오톡 아이콘 배경색 */
+    }
+
+    .fab svg {
+      width: 30px; /* 아이콘 크기 조정 */
+      height: 30px; /* 아이콘 크기 조정 */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-row">
+      <img src="./더컬러 로고이미지.png" alt="더컬러 로고">
+      <div><strong>더컬러</strong><br><small style="color:var(--muted)">에폭시 · 우레탄 방수 전문</small></div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav id="navMenu">
+      <a href="#services">서비스</a><a href="#work">시공사례</a><a href="#about">회사소개</a><a href="#contact">문의하기</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="slider" aria-label="시공사례 슬라이더">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img src="/mnt/data/The_entire_room_with_a_damaged__cracked__and_uneven_concrete_surface__The_floor_looks_dirty_with_pee.png" alt="시공 전">
+        </div>
+        <div class="slide">
+          <img src="/mnt/data/The_same_room__now_with_a_newly_epoxy_coated_floor__The_surface_is_smooth__glossy__and_well_maintain.png" alt="시공 후">
+        </div>
+      </div>
+      <div class="nav">
+        <button type="button" onclick="prevSlide()">‹</button>
+        <button type="button" onclick="nextSlide()">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>주요 서비스</h2>
+    <div class="services-grid">
+      <div class="service"><h3>에폭시 바닥 시공</h3><p>산업시설, 주차장 등 고내구성 바닥.</p></div>
+      <div class="service"><h3>우레탄 방수</h3><p>옥상, 발코니 등 수밀성 확보.</p></div>
+      <div class="service"><h3>크랙 보수 · 보강</h3><p>균열 보수와 표면 보강.</p></div>
+      <div class="service"><h3>도장 · 표면처리</h3><p>내화학성·내마모성 코팅.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="work">
+    <h2 style="margin:0 0 12px">시공사례</h2>
+    <div class="slider" aria-label="시공사례 슬라이더">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="/mnt/data/20210411_213529.jpg" alt="창고 바닥 에폭시 시공"></div>
+        <div class="slide"><img src="/mnt/data/20200409_134802.jpg" alt="클린룸 바닥 에폭시 시공"></div>
+        <div class="slide"><img src="/mnt/data/KakaoTalk_20251018_133317124_03.jpg" alt="주차장 바닥 라인마킹"></div>
+        <div class="slide"><img src="/mnt/data/KakaoTalk_20251018_133317124_02.jpg" alt="공장 바닥 하드코트"></div>
+        <div class="slide"><img src="/mnt/data/20201204_221401.jpg" alt="지하층 바닥 하드코트"></div>
+        <div class="slide"><img src="/mnt/data/KakaoTalk_20251018_133317124_06.jpg" alt="옥상 우레탄 방수"></div>
+      </div>
+      <div class="nav"><button type="button" onclick="prevSlide()">‹</button><button type="button" onclick="nextSlide()">›</button></div>
+    </div>
+    <div class="thumbs" id="thumbs">
+      <img src="/mnt/data/20210411_213529.jpg" onclick="goTo(0)">
+      <img src="/mnt/data/20200409_134802.jpg" onclick="goTo(1)">
+      <img src="/mnt/data/KakaoTalk_20251018_133317124_03.jpg" onclick="goTo(2)">
+      <img src="/mnt/data/KakaoTalk_20251018_133317124_02.jpg" onclick="goTo(3)">
+      <img src="/mnt/data/20201204_221401.jpg" onclick="goTo(4)">
+      <img src="/mnt/data/KakaoTalk_20251018_133317124_06.jpg" onclick="goTo(5)">
+    </div>
+    <p style="color:#6b6b6b;margin-top:8px">썸네일 탭, 좌우 스와이프, 이미지 탭 시 확대.</p>
+  </section>
+
+  <section id="about">
+    <h2>회사소개</h2>
+    <p>더컬러는 수십년 현장경험의 기술진이 시공 품질과 안전을 보장합니다.</p>
+  </section>
+
+  <section id="contact">
+    <h2>문의 및 견적</h2>
+    <form onsubmit="return submitForm(event)">
+      <div class="field"><label>이름</label><input id="name" required></div>
+      <div class="field"><label>연락처</label><input id="phone" type="tel" required></div>
+      <div class="field"><label>시공종류</label>
+        <select id="serviceType">
+          <option>에폭시 바닥</option><option>우레탄 방수</option><option>기타</option>
+        </select>
+      </div>
+      <div class="field"><label>내용</label><textarea id="message" rows="3"></textarea></div>
+      <button class="btn btn-primary" type="submit">보내기</button>
+    </form>
+  </section>
+
+  <footer><p>© 더컬러 | 에폭시·우레탄 방수 전문 | 연락처 010-2222-9814</p></footer>
+
+  <!-- 고정 전화 문의 및 카카오톡 상담 버튼 -->
+  <div class="fab-wrap">
+    <a class="fab fab-call" href="tel:01022229814" aria-label="전화 문의">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-width="2" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.3 1.78.57 2.63a2 2 0 0 1-.45 2.11l-1.27 1.27a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.27 1.73.45 2.63.57A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      전화 문의
+    </a>
+    <a class="fab fab-kakao" href="https://pf.kakao.com/ahmy1004@hanmail.net" target="_blank" rel="noopener" aria-label="카카오톡 상담">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-width="2" d="M12 0C5.373 0 0 5.373 0 12c0 2.37.81 4.53 2.17 6.26L0 24l5.55-2.17C7.57 21.6 9.6 22 12 22c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+      </svg>
+      카카오톡 상담
+    </a>
+  </div>
+
+  <script>
+    function toggleMenu(){const n=document.getElementById('navMenu');n.style.display=n.style.display==='flex'?'none':'flex';}
+    function submitForm(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value;
+      const phone=document.getElementById('phone').value;
+      const type=document.getElementById('serviceType').value;
+      const msg=document.getElementById('message').value;
+      const subject=encodeURIComponent(`[더컬러] 견적요청 - ${type} - ${name}`);
+      const body=encodeURIComponent(`이름: ${name}\n연락처: ${phone}\n시공종류: ${type}\n내용: ${msg}`);
+      window.location.href=`mailto:info@thecolor.co.kr?subject=${subject}&body=${body}`;
+    }
+
+    let idx=0, autoplayId=null, isHover=false;
+    const slides=document.getElementById('slides');
+    const imgs=[...slides.querySelectorAll('.slide img')];
+    const thumbs=[...document.getElementById('thumbs').querySelectorAll('img')];
+
+    function sync(){slides.style.transform=`translateX(${-idx*100}%)`;thumbs.forEach((t,i)=>t.classList.toggle('active',i===idx));}
+    function goTo(i){idx=(i+imgs.length)%imgs.length;sync();}
+    function nextSlide(){goTo(idx+1);}
+    function prevSlide(){goTo(idx-1);}
+    function startAuto(){stopAuto();autoplayId=setInterval(()=>{if(!isHover) nextSlide();},4000);}
+    function stopAuto(){if(autoplayId) clearInterval(autoplayId);}
+    sync(); startAuto();
+
+    let startX=null;
+    slides.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;isHover=true;},{passive:true});
+    slides.addEventListener('touchend',e=>{
+      const dx=e.changedTouches[0].clientX-startX;
+      if(Math.abs(dx)>40) dx<0?nextSlide():prevSlide();
+      isHover=false; startAuto();
+    });
+
+    const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+    imgs.forEach((img,i)=>img.addEventListener('click',()=>openLB(i)));
+    function openLB(i){idx=i;lbImg.src=imgs[idx].src;lb.style.display='flex';stopAuto();}
+    function closeLB(){lb.style.display='none';startAuto();}
+    function nextLB(){goTo(idx+1);lbImg.src=imgs[idx].src;}
+    function prevLB(){goTo(idx-1);lbImg.src=imgs[idx].src;}
+    lb.addEventListener('click',e=>{if(e.target===lb) closeLB();});
+    document.addEventListener('keydown',e=>{
+      if(lb.style.display==='flex'){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')nextLB();if(e.key==='ArrowLeft')prevLB();}
+    });
+  </script>
+</body>
+</html>
